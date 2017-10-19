@@ -1,4 +1,4 @@
-# **`Question`** Model
+## **`Question`** Model
 
 ### **`question_text`**
 **`Question.question_text`**
@@ -41,7 +41,7 @@ Where on the application form this question should appear, in relation to other 
 
 We can enforce uniqueness later.
 
-# Models that inherit from **`Question`** (i.e. **`Paragraph`**, **`Checkbox`**, etc.)
+## Models that inherit from **`Question`** (i.e. **`Paragraph`**, **`Checkbox`**, etc.)
 
 - To select all of the questions use **`Question.objects.all()`**
 - This will return all of the questions, but you can't use `instanceof` or look at the class name (they will only be **`Question`** type because of the way you looked them up). The only way to distinguish these is by looking at the **`question.question_type`** string.
