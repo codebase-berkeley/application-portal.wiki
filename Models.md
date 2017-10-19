@@ -1,3 +1,5 @@
+![](https://github.com/codebase-berkeley-mentored-project-fa17/ApplicationPortal/blob/master/docs/model.png)
+
 ## **`Question`** Model
 
 ### **`question_text`**
