@@ -39,6 +39,8 @@ y = ast.literal_eval(q.options)
 
 Where on the application form this question should appear, in relation to other questions. Should start at 1 and all entries should be unique. The question that has number 1 would appear first, the one that has number 2 would be second and so on.
 
+We can enforce uniqueness later.
+
 # Models that inherit from **`Question`** (i.e. **`Paragraph`**, **`Checkbox`**, etc.)
 
 - To select all of the questions use **`Question.objects.all()`**
