@@ -9,6 +9,6 @@ See the [Google Doc](https://docs.google.com/document/d/1TnbETGgN7o91g_DJk94A0DZ
 # Topics
 
 * Design
-* Models
+* [Models](https://github.com/codebase-berkeley-mentored-project-fa17/ApplicationPortal/wiki/Models)
 * Pages
 * Deployment
