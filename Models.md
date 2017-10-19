@@ -43,8 +43,13 @@ We can enforce uniqueness later.
 
 ## Models that inherit from **`Question`** (i.e. **`Paragraph`**, **`Checkbox`**, etc.)
 
+### Querying
+
 - To select all of the questions use **`Question.objects.all()`**
 - This will return all of the questions, but you can't use `instanceof` or look at the class name (they will only be **`Question`** type because of the way you looked them up). The only way to distinguish these is by looking at the **`question.question_type`** string.
 - Another way to do it would be selecting all of the different types of questions (i.e. `checkboxes = Checkbox.objects.all()`, `paragraphs = Paragraphs.objects.all()`, ...)
+
+## Creation
+
 - When creating questions, you should create the instance of the question type it is. This means that a paragraph should be created with:  `paragraph = Paragraph(question_text="How are you?", question_type="Paragraph", options = None, order_number=1)` followed by a `paragraph.save()`.
 - We're going to discuss on Sunday whether these were really  a good idea. It might just be better to store the `question_type` in the **`Question`** model and get rid of these, but we'll talk about it Sunday
