@@ -49,9 +49,25 @@ We can enforce uniqueness later.
 
 ### Querying
 
-- To select all of the questions use **`Question.objects.all()`**
-- This will return all of the questions, but you can't use `instanceof` or look at the class name (they will only be **`Question`** type because of the way you looked them up). The only way to distinguish these is by looking at the **`question.question_type`** string.
-- Another way to do it would be selecting all of the different types of questions (i.e. `checkboxes = Checkbox.objects.all()`, `paragraphs = Paragraphs.objects.all()`, ...)
+To select all of the questions use **`Question.objects.all()`**. You can also query specific question types by using **`Paragraph.objects.all()`**, **`Radiobutton.objects.all()`**, **`Checkbox.objects.all()`**, and **`Dropdown.objects.all()`**.
+
+### Working with Query Results
+
+The best way to determine the type of a question type is to use each specific question type's **isinstance** helper function. Example:
+
+```python
+>>> from portal.models import Radiobutton, Checkbox
+>>> q1 = Radiobutton.create("This is a radio button question", ["Yes", "No"])
+>>> q2 = Dropdown.create("This is a dropdown question", ["Yeah", "Nah"])
+>>> Radiobutton.isinstance(q1)
+True
+>>> Radiobutton.isinstance(q2)
+False
+>>> Dropdown.isinstance(q1)
+False
+>>> Dropdown.isinstance(q2)
+True
+```
 
 ## Creation
 
