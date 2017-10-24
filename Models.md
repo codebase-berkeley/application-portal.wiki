@@ -61,6 +61,33 @@ Radiobutton.create("How cool is Andrew Chan?", ["Cool", "Really cool", "Super co
 
 ## **`Question`** Model
 
+### **`get_options_list`**
+**`Question.get_options_list()`**
+
+Convenience function for getting the `options` property of a question as a list instead of a string. *Use this function instead of looking at `Question.options` directly!* Note that modifying the list you get from this function will **not** change the stringified list stored in the Question object.
+
+Example Usage:
+```python
+>>> q = Radiobutton.create("How cool is Andrew Chan?", ["Cool", "Really cool", "Super cool"])
+>>> q.get_options_list()
+["Cool", "Really cool", "Super cool"]
+```
+
+### **`set_options_list`**
+**`Question.set_options_list(options_list)`**
+
+Convenience function for setting the `options` property of a question by passing in a list instead of a string. *Use this function instead of setting `Question.options` directly.* 
+
+* **`options_list`** - _(list)_ A list of string options.
+
+Example Usage:
+```python
+>>> q = Radiobutton.create("How cool is Andrew Chan?", ["Cool", "Really cool", "Super cool"])
+>>> q.set_options_list(["Super uncool", "Very uncool", "Uncool"])
+>>> q.get_options_list()
+["Super uncool", "Very uncool", "Uncool"]
+```
+
 ### **`question_text`**
 **`Question.question_text`**
 
