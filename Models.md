@@ -1,5 +1,64 @@
 ![](https://github.com/codebase-berkeley-mentored-project-fa17/ApplicationPortal/blob/master/docs/model.png)
 
+## **`Checkbox`** Model
+
+### **`create`**
+**`Checkbox.create(question_text, options)`**
+
+Convenience function for creating **`Checkbox`** objects.
+
+* **`question_text`** - _(String)_ The text displayed by the Checkbox question.
+* **`options`** - _(list)_ A list of string options.
+
+Example Usage:
+```python
+Checkbox.create("What classes have you taken?", ["CS61A", "CS61B", "CS70"])
+```
+
+## **`Dropdown`** Model
+
+### **`create`**
+**`Dropdown.create(question_text, options)`**
+
+Convenience function for creating **`Dropdown`** objects.
+
+* **`question_text`** - _(String)_ The text displayed by the Dropdown question.
+* **`options`** - _(list)_ A list of string options.
+
+Example Usage:
+```python
+Dropdown.create("What year are you?", ["Freshman", "Sophomore", "Junior", "Senior"])
+```
+
+## **`Paragraph`** Model
+
+### **`create`**
+**`Paragraph.create(question_text)`**
+
+Convenience function for creating **`Paragraph`** objects.
+
+* **`question_text`** - _(String)_ The text displayed by the Paragraph question.
+
+Example Usage:
+```python
+Paragraph.create("What's your favorite part of Berkeley?")
+```
+
+## **`Radiobutton`** Model
+
+### **`create`**
+**`Radiobutton.create(question_text, options)`**
+
+Convenience function for creating **`Radiobutton`** objects.
+
+* **`question_text`** - _(String)_ The text displayed by the Radiobutton question.
+* **`options`** - _(list)_ A list of string options.
+
+Example Usage:
+```python
+Radiobutton.create("How cool is Andrew Chan?", ["Cool", "Really cool", "Super cool"])
+```
+
 ## **`Question`** Model
 
 ### **`question_text`**
@@ -71,5 +130,4 @@ True
 
 ## Creation
 
-- When creating questions, you should create the instance of the question type it is. This means that a paragraph should be created with:  `paragraph = Paragraph(question_text="How are you?", question_type="Paragraph", options = None, order_number=1)` followed by a `paragraph.save()`.
-- We're going to discuss on Sunday whether these were really  a good idea. It might just be better to store the `question_type` in the **`Question`** model and get rid of these, but we'll talk about it Sunday
+Each specific type of question has a special function, **`<Question_type>.create`** (where instead of `<Question_type>` you would have `Radiobutton`, `Checkbox`, `Dropdown`, etc.). Use these! See each model's documentation for more.
