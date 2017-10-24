@@ -17,7 +17,7 @@ String representation of the question type. Use the same string as the class nam
 
 A string representation of a python list - The list of NJ, TX, FL should be stored as `"['NJ', 'TX', 'FL']"`. For consistency, groups that need to store and read the options should use **`list.__str__`** and **`ast.literal_eval`** to convert between the string representation and a python list. **`options`** will be **`None`** if there are no options for that type of question (i.e. Paragraph). 
 
-Remember that we opted not to make option its own model because it would complicate the code a bit, so we made it a simple string that can be turned into a python list quickly. It would be great if we could just store python lists in the database, but unfortunately this is not possible, hence the string. In the future, we may want to modify the constructors for question types that need options (like **`Checkbox`** and **`Radiobutton`**) to accept a list and automatically stringify this list for us.
+Remember that we opted not to make option its own model because it would complicate the code a bit, so we made it a simple string that can be turned into a python list quickly. It would be great if we could just store python lists in the database, but unfortunately this is not possible, hence the string.
 
 **Example conversion between python list and string:**
 
@@ -29,12 +29,14 @@ x = ["NY", "TX", "FL"]
 q = Question(
     question_text="What state are you from?", 
     question_type=Checkbox.__name__,
-    options=x.__str__,
+    options=x.__str__(),
     order_number=1,
     )
 # converting from a string to a python list
 y = ast.literal_eval(q.options)
 ```
+
+Note: This is just showing how to manipulate the underlying data types of a Question object. We have functions specifically made for modifying the options **list** of a Question object so that you don't have to deal with the string representation. Use those functions instead!
 
 ### **`order_number`** 
 **`Question.order_number`**
