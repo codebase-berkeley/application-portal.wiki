@@ -23,7 +23,7 @@ Notice that the single key - `my_name` - corresponds exactly to the `name` attri
 Now, some things stand out to us about the behavior of the web page after the user clicks submit:
 * When the user receives the server's response, _the entire web page will reload and interpret the server's response as a new HTML page_! Yes, you read that right - for this reason, when we use `form` elements to send data to the server, the server should always be returning a completely new HTML page, rather than chunks of data, because the web browser has this default behavior of interpreting the response as a new page.
 * There is very little we can do to change how the web page sends data to the server. That is, it will by default send data in this prescribed way of sending a dictionary with keys corresponding to the input element's `name` attributes, and values corresponding to the respective input element's values. 
-* The good thing is that we generally don't need to change this behavior, and in the olden days before web applications (when web sites were literally just HTML) this was all people needed. We still teach the `form` way of doing things because of this simplicity - we just put all of the interactivity on the server.
+* The good thing is that we generally don't need to change this behavior, and in the olden days before web applications (when web sites were literally just HTML) this was all people needed. We still teach the `form` way of doing things because of how simple it is.
 
 # AJAX
 
