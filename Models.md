@@ -1,5 +1,7 @@
 ![](https://github.com/codebase-berkeley-mentored-project-fa17/ApplicationPortal/blob/master/docs/model.png)
 
+PSA: The above image is slightly outdated since the introduction of application assignments.
+
 ## **`Checkbox`** Model
 
 ### **`create`**
