@@ -57,6 +57,10 @@ Gets the full list of forms as form objects. Each **form object** should also co
 };
 ```
 
+### Response Properties
+
+* `forms`: List of **`form`** objects
+
 ## **`/form_categories/<id>`**
 
 Gets all the categories for a particular form with the given `<id>`. This consists of a list of category objects, and each category object should have an **`applications`** attribute containing a list of application objects corresponding to the **first page** of the inbox for that category.
@@ -129,5 +133,9 @@ Gets all the categories for a particular form with the given `<id>`. This consis
 };
 ```
 
+### Response Properties:
+
+* `form`: ID of the form associated with these categories
+* `categories`: List of **`category`** objects associated with the given form
 
 
