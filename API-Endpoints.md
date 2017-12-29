@@ -68,57 +68,6 @@ Gets all the categories for a particular form with the given `<id>`. This consis
   'form': 4,
   'categories': [
     {
-      'id': 1,
-      'form': 4,
-      'name': 'Received',
-      'applications': [
-        {
-          'id': 1,
-          'category': 1,
-          'email': 'andrewkchan@berkeley.edu',
-          'first_name': 'Andrew',
-          'last_name': 'Chan',
-          'read': false,
-          'answers': {
-            '1': {
-              'id': 1,
-              'application': 1,
-              'question': 1,
-              'answer_text': "['CS61A', 'CS61B']",
-            },
-            '2': {
-              'id': 2,
-              'application': 1,
-              'question': 2,
-              'answer_text': 'Because all the members are really smart and good looking',
-            },
-          },
-        },
-        {
-          'id': 2,
-          'category': 1,
-          'email': 'bdeleonardis@berkeley.edu',
-          'first_name': 'Brian',
-          'last_name': 'DeLeonardis',
-          'read': false,
-          'answers': {
-            '3': {
-              'id': 3,
-              'application': 2,
-              'question': 1,
-              'answer_text': "['CS61A']",
-            },
-            '4': {
-              'id': 4,
-              'application': 2,
-              'question': 2,
-              'answer_text': "Because it's super cool and awesome",
-            },
-          },
-        },
-      ],
-    },
-    {
       'id': 2,
       'form': 4,
       'name': 'Accepted',
