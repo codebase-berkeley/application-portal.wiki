@@ -17,6 +17,30 @@ This object is slightly different than the form object in the models. Its attrib
 * `question_type`: `'Paragraph'`, `'Checkbox'`, `'Radiobutton'`, or `'Dropdown'` (string).
 * `options`: Stringified list of question options, where each option is a string.
 
+## **The `category` object**
+
+* `id`: Primary key of the category (integer).
+* `form`: Foreign key/ID of the associated form (integer).
+* `name`: Human-readable name of the category (string).
+* `applications`: List of **`application`** objects, in order, that make up the **first page** of the category's associated applications.
+
+## **The `application` object**
+
+* `id`: Primary key of the application (integer).
+* `category`: Foreign key/ID of the associated category (integer).
+* `email`: Email of the applicant (string).
+* `first_name`: First name of the applicant (string).
+* `last_name`: Last name of the applicant (string).
+* `read`: Whether or not a reader has reviewed the application yet (bool).
+* `answers`: A **dictionary** of **`answer`** objects indexed by answer ID.
+
+## **The `answer` object**
+
+* `id`: Primary key of the answer (integer).
+* `application`: Foreign key/ID of the associated application (integer).
+* `question`: Foreign key/ID of the associated question (integer).
+* `answer_text`: The answer text (string). This may be a stringified list depending on the question type.
+
 ## **`/forms/`**
 
 Gets the full list of forms as form objects. Each **form object** should also contain the list of **question objects** associated with it, in the correct order.
