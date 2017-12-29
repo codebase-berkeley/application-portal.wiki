@@ -19,6 +19,7 @@ This object is slightly different than the form object in the models. Its attrib
 * `question_text`: Human-readable question text (string).
 * `question_type`: `'Paragraph'`, `'Checkbox'`, `'Radiobutton'`, or `'Dropdown'` (string).
 * `options`: Stringified list of question options, where each option is a string.
+* `order_number`: Index of the question in the form (integer). Does not need to be zero-indexed or whatever as long as you can reconstruct the correct order.
 
 ## **The `category` object**
 
@@ -66,6 +67,7 @@ Gets the full list of forms as form objects. Each **form object** should also co
           'question_text': 'Check the classes you have taken:',
           'question_type': 'Checkbox',
           'options': "['CS61A', 'CS61B', 'CS61C']",
+          'order_number': 0,
         },
         {
           'id': 2,
@@ -73,6 +75,7 @@ Gets the full list of forms as form objects. Each **form object** should also co
           'question_text': 'Why CodeBase?',
           'question_type': 'Paragraph',
           'options': '',
+          'order_number': 1,
         },
       ],
       'categories': [
@@ -100,6 +103,7 @@ Gets the full list of forms as form objects. Each **form object** should also co
           'question_text': 'Check the classes you have taken:',
           'question_type': 'Checkbox',
           'options': "['CS61A', 'CS61B', 'CS61C']",
+          'order_number': 0,
         },
         {
           'id': 4,
@@ -107,6 +111,7 @@ Gets the full list of forms as form objects. Each **form object** should also co
           'question_text': 'Why CodeBase?',
           'question_type': 'Paragraph',
           'options': '',
+          'order_number': 1,
         },
       ],
       'categories': [
