@@ -1,6 +1,6 @@
 The Application Portal API exposes resources like forms, categories, and applications for logged in users and is used extensively by the frontend.
 
-The following are relevant objects exposed by the API endpoints, which may be slightly different than their counterparts in the database models for performance and efficiency reasons:
+The following are relevant objects exposed by the API endpoints, which may be slightly different than their counterparts in the database models for performance and ease of use reasons:
 
 ## **The `form` object**
 
