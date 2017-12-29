@@ -1,5 +1,22 @@
 The Application Portal API exposes resources like forms, categories, and applications for logged in users and is used extensively by the frontend.
 
+## **The `form` object**
+
+This object is slightly different than the form object in the models. Its attributes are:
+* `id`: Primary key of the form (integer).
+* `name`: Human-readable name of the form (string).
+* `created_at`: Timestamp of the form (Unix datetime string).
+* `archived`: Whether or not the form is archived (bool).
+* `questions`: A nested list of **`question`** objects.
+
+## **The `question` object**
+
+* `id`: Primary key of the question (integer).
+* `form`: Foreign key/ID of the associated form (integer).
+* `question_text`: Human-readable question text (string).
+* `question_type`: `'Paragraph'`, `'Checkbox'`, `'Radiobutton'`, or `'Dropdown'` (string).
+* `options`: Stringified list of question options, where each option is a string.
+
 ## **`/forms/`**
 
 Gets the full list of forms as form objects. Each **form object** should also contain the list of **question objects** associated with it, in the correct order.
