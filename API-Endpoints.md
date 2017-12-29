@@ -116,28 +116,6 @@ Gets all the categories for a particular form with the given `<id>`. This consis
             },
           },
         },
-        {
-          'id': 3,
-          'category': 1,
-          'email': 'kushrast@berkeley.edu',
-          'first_name': 'Kush',
-          'last_name': 'Rastogi',
-          'read': false,
-          'answers': {
-            '5': {
-              'id': 5,
-              'application': 3,
-              'question': 1,
-              'answer_text': "['CS61A', 'CS61B', 'CS61C']",
-            },
-            '6': {
-              'id': 6,
-              'application': 3,
-              'question': 2,
-              'answer_text': 'Because there are hella brown ppl',
-            },
-          },
-        },
       ],
     },
     {
@@ -145,28 +123,6 @@ Gets all the categories for a particular form with the given `<id>`. This consis
       'form': 4,
       'name': 'Accepted',
       'applications': [
-        {
-          'id': 4,
-          'category': 2,
-          'email': 'akhare@berkeley.edu',
-          'first_name': 'Abhishyant',
-          'last_name': 'Khare',
-          'read': true,
-          'answers': {
-            '7': {
-              'id': 7,
-              'application': 4,
-              'question': 1,
-              'answer_text': "['CS61A', 'CS61B', 'CS61C']",
-            },
-            '8': {
-              'id': 8,
-              'application': 4,
-              'question': 2,
-              'answer_text': 'Because I am the president',
-            },
-          },
-        },
         {
           'id': 5,
           'category': 2,
