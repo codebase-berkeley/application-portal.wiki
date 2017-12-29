@@ -10,6 +10,7 @@ This object is slightly different than the form object in the models. Its attrib
 * `created_at`: Timestamp of the form (Unix datetime string).
 * `archived`: Whether or not the form is archived (bool).
 * `questions`: A nested list of **`question`** objects.
+* `categories`: A nested list of **`category`** objects.
 
 ## **The `question` object**
 
@@ -24,7 +25,6 @@ This object is slightly different than the form object in the models. Its attrib
 * `id`: Primary key of the category (integer).
 * `form`: Foreign key/ID of the associated form (integer).
 * `name`: Human-readable name of the category (string).
-* `applications`: List of **`application`** objects, in order, that make up the **first page** of the category's associated applications.
 
 ## **The `application` object**
 
@@ -47,7 +47,7 @@ The following are API endpoints that make use of the above objects.
 
 ## **`/forms/`**
 
-Gets the full list of forms as form objects. Each **form object** should also contain the list of **question objects** associated with it, in the correct order.
+Gets the full list of forms as form objects. Each **form object** should also contain the list of **question objects** associated with it, in the correct order, as well as the list of **category objects** associated with it.
 
 ### Example response:
 
@@ -75,6 +75,18 @@ Gets the full list of forms as form objects. Each **form object** should also co
           'options': '',
         },
       ],
+      'categories': [
+        {
+          'id': 1,
+          'form': 4,
+          'name': 'Received',
+        },
+        {
+          'id': 2,
+          'form': 4,
+          'name': 'Accepted',
+        },
+      ],
     },
     {
       'id': 3,
@@ -97,6 +109,18 @@ Gets the full list of forms as form objects. Each **form object** should also co
           'options': '',
         },
       ],
+      'categories': [
+        {
+          'id': 3,
+          'form': 3,
+          'name': 'Received',
+        },
+        {
+          'id': 4,
+          'form': 3,
+          'name': 'Accepted',
+        },
+      ],
     },
   ],
 };
@@ -105,82 +129,5 @@ Gets the full list of forms as form objects. Each **form object** should also co
 ### Response Properties
 
 * `forms`: List of **`form`** objects
-
-## **`/form_categories/<id>`**
-
-Gets all the categories for a particular form with the given `<id>`. This consists of a list of category objects, and each category object should have an **`applications`** attribute containing a list of application objects corresponding to the **first page** of the inbox for that category.
-
-### Example Response:
-
-```javascript
-{
-  'form': 4,
-  'categories': [
-    {
-      'id': 2,
-      'form': 4,
-      'name': 'Accepted',
-      'applications': [
-        {
-          'id': 5,
-          'category': 2,
-          'email': 'ivonliu@berkeley.edu',
-          'first_name': 'Ivon',
-          'last_name': 'Liu',
-          'read': true,
-          'answers': {
-            '9': {
-              'id': 9,
-              'application': 5,
-              'question': 1,
-              'answer_text': "['CS61A', 'CS61B']",
-            },
-            '10': {
-              'id': 10,
-              'application': 5,
-              'question': 2,
-              'answer_text': 'I do whatever the fuck I want',
-            },
-          },
-        },
-      ],
-    },
-    {
-      'id': 3,
-      'form': 4,
-      'name': 'Rejected',
-      'applications': [
-        {
-          'id': 6,
-          'category': 3,
-          'email': 'andrewkchan@berkeley.edu',
-          'first_name': 'Andrew',
-          'last_name': 'Chan',
-          'read': true,
-          'answers': {
-            '11': {
-              'id': 11,
-              'application': 6,
-              'question': 1,
-              'answer_text': "['CS61B']",
-            },
-            '12': {
-              'id': 12,
-              'application': 6,
-              'question': 2,
-              'answer_text': 'Poopy butthole',
-            },
-          },
-        },
-      ],
-    },
-  ],
-};
-```
-
-### Response Properties:
-
-* `form`: ID of the form associated with these categories
-* `categories`: List of **`category`** objects associated with the given form
 
 
