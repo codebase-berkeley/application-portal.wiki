@@ -1,5 +1,7 @@
 The Application Portal API exposes resources like forms, categories, and applications for logged in users and is used extensively by the frontend.
 
+The following are relevant objects exposed by the API endpoints, which may be slightly different than their counterparts in the database models:
+
 ## **The `form` object**
 
 This object is slightly different than the form object in the models. Its attributes are:
@@ -40,6 +42,8 @@ This object is slightly different than the form object in the models. Its attrib
 * `application`: Foreign key/ID of the associated application (integer).
 * `question`: Foreign key/ID of the associated question (integer).
 * `answer_text`: The answer text (string). This may be a stringified list depending on the question type.
+
+The following are API endpoints that make use of the above objects.
 
 ## **`/forms/`**
 
