@@ -137,4 +137,79 @@ Gets the full list of forms as form objects. Each **form object** should also co
 
 * `forms`: List of **`form`** objects
 
+## GET **`/applications`**
+
+Gets a list of paginated application objects filtered on a given set of URL parameters. By default the applications should be sorted by **date**, newest first.
+
+### Filters
+
+The following filters are input as URL parameters, e.g. for the filter `page=4`, the filtering is done by transforming the request URL to `/applications?page=4`.
+
+* `q`: A string to search for in the applicant's name or email. (optional)
+* `category`: The ID of the category to filter for. (optional)
+* `page`: The index of the paginated results to return. If not given, assume this is page 1.
+
+### Example response (GET `/applications?category=1&page=1`):
+
+```javascript
+{
+  'page': 1,
+  'num_pages': 3,
+  'applications': [
+    {
+      'id': 1,
+      'category': 1,
+      'email': 'andrewkchan@berkeley.edu',
+      'first_name': 'Andrew',
+      'last_name': 'Chan',
+      'read': false,
+      'answers': {
+        '1': {
+          'id': 1,
+          'application': 1,
+          'question': 1,
+          'answer_text': "['CS61A', 'CS61B']",
+        },
+        '2': {
+          'id': 2,
+          'application': 1,
+          'question': 2,
+          'answer_text': 'Because all the members are really smart and good looking',
+        },
+      },
+    },
+    {
+      'id': 2,
+      'category': 1,
+      'email': 'bdeleonardis@berkeley.edu',
+      'first_name': 'Brian',
+      'last_name': 'DeLeonardis',
+      'read': false,
+      'answers': {
+        '3': {
+          'id': 3,
+          'application': 2,
+          'question': 1,
+          'answer_text': "['CS61A']",
+        },
+        '4': {
+          'id': 4,
+          'application': 2,
+          'question': 2,
+          'answer_text': "Because it's super cool and awesome",
+        },
+      },
+    },
+  ]
+};
+```
+
+### Response Properties
+
+* `page`: The index of the paginated results returned
+* `num_pages`: Total number of pages in the filtered query
+* `applications`: List of **`application`** objects
+
+
+
 
