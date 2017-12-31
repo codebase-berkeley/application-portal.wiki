@@ -44,7 +44,9 @@ This object is slightly different than the form object in the models. Its attrib
 * `question`: Foreign key/ID of the associated question (integer).
 * `answer_text`: The answer text (string). This may be a stringified list depending on the question type.
 
-The following are API endpoints that make use of the above objects.
+# Endpoints
+
+The following are API endpoints that make use of the above objects. All endpoints are prefixed with the URL prefix `/portal/api/`, e.g. `/forms/` becomes `<domain_name>/portal/api/forms/`.
 
 ## **`/forms/`**
 
