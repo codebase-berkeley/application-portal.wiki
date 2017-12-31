@@ -31,6 +31,7 @@ This object is slightly different than the form object in the models. Its attrib
 
 * `id`: Primary key of the application (integer).
 * `category`: Foreign key/ID of the associated category (integer).
+* `form`: Foreign key/ID of the associated form (integer).
 * `email`: Email of the applicant (string).
 * `first_name`: First name of the applicant (string).
 * `last_name`: Last name of the applicant (string).
