@@ -48,7 +48,7 @@ This object is slightly different than the form object in the models. Its attrib
 
 The following are API endpoints that make use of the above objects. All endpoints are prefixed with the URL prefix `/portal/api/`, e.g. `/forms/` becomes `<domain_name>/portal/api/forms/`.
 
-## **`/forms/`**
+## GET **`/forms/`**
 
 Gets the full list of forms as form objects. Each **form object** should also contain the list of **question objects** associated with it, in the correct order, as well as the list of **category objects** associated with it.
 
