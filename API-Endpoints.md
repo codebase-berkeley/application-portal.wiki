@@ -15,7 +15,7 @@ This object is slightly different than the form object in the models. Its attrib
 ## **The `question` object**
 
 * `id`: Primary key of the question (integer).
-* `form`: Foreign key/ID of the associated form (integer).
+* `form_id`: Foreign key/ID of the associated form (integer).
 * `question_text`: Human-readable question text (string).
 * `question_type`: `'Paragraph'`, `'Checkbox'`, `'Radiobutton'`, or `'Dropdown'` (string).
 * `options`: Stringified list of question options, where each option is a string.
@@ -24,14 +24,14 @@ This object is slightly different than the form object in the models. Its attrib
 ## **The `category` object**
 
 * `id`: Primary key of the category (integer).
-* `form`: Foreign key/ID of the associated form (integer).
+* `form_id`: Foreign key/ID of the associated form (integer).
 * `name`: Human-readable name of the category (string).
 
 ## **The `application` object**
 
 * `id`: Primary key of the application (integer).
-* `category`: Foreign key/ID of the associated category (integer).
-* `form`: Foreign key/ID of the associated form (integer).
+* `category_id`: Foreign key/ID of the associated category (integer).
+* `form_id`: Foreign key/ID of the associated form (integer).
 * `email`: Email of the applicant (string).
 * `first_name`: First name of the applicant (string).
 * `last_name`: Last name of the applicant (string).
@@ -41,8 +41,8 @@ This object is slightly different than the form object in the models. Its attrib
 ## **The `answer` object**
 
 * `id`: Primary key of the answer (integer).
-* `application`: Foreign key/ID of the associated application (integer).
-* `question`: Foreign key/ID of the associated question (integer).
+* `application_id`: Foreign key/ID of the associated application (integer).
+* `question_id`: Foreign key/ID of the associated question (integer).
 * `answer_text`: The answer text (string). This may be a stringified list depending on the question type.
 
 # Endpoints
@@ -66,7 +66,7 @@ Gets the full list of forms as form objects. Each **form object** should also co
       'questions': [
         {
           'id': 1,
-          'form': 4,
+          'form_id': 4,
           'question_text': 'Check the classes you have taken:',
           'question_type': 'Checkbox',
           'options': "['CS61A', 'CS61B', 'CS61C']",
@@ -74,7 +74,7 @@ Gets the full list of forms as form objects. Each **form object** should also co
         },
         {
           'id': 2,
-          'form': 4,
+          'form_id': 4,
           'question_text': 'Why CodeBase?',
           'question_type': 'Paragraph',
           'options': '',
@@ -84,12 +84,12 @@ Gets the full list of forms as form objects. Each **form object** should also co
       'categories': [
         {
           'id': 1,
-          'form': 4,
+          'form_id': 4,
           'name': 'Received',
         },
         {
           'id': 2,
-          'form': 4,
+          'form_id': 4,
           'name': 'Accepted',
         },
       ],
@@ -102,7 +102,7 @@ Gets the full list of forms as form objects. Each **form object** should also co
       'questions': [
         {
           'id': 3,
-          'form': 3,
+          'form_id': 3,
           'question_text': 'Check the classes you have taken:',
           'question_type': 'Checkbox',
           'options': "['CS61A', 'CS61B', 'CS61C']",
@@ -110,7 +110,7 @@ Gets the full list of forms as form objects. Each **form object** should also co
         },
         {
           'id': 4,
-          'form': 3,
+          'form_id': 3,
           'question_text': 'Why CodeBase?',
           'question_type': 'Paragraph',
           'options': '',
@@ -120,12 +120,12 @@ Gets the full list of forms as form objects. Each **form object** should also co
       'categories': [
         {
           'id': 3,
-          'form': 3,
+          'form_id': 3,
           'name': 'Received',
         },
         {
           'id': 4,
-          'form': 3,
+          'form_id': 3,
           'name': 'Accepted',
         },
       ],
@@ -159,7 +159,7 @@ The following filters are input as URL parameters, e.g. for the filter `page=4`,
   'applications': [
     {
       'id': 1,
-      'category': 1,
+      'category_id': 1,
       'email': 'andrewkchan@berkeley.edu',
       'first_name': 'Andrew',
       'last_name': 'Chan',
@@ -167,21 +167,21 @@ The following filters are input as URL parameters, e.g. for the filter `page=4`,
       'answers': {
         '1': {
           'id': 1,
-          'application': 1,
-          'question': 1,
+          'application_id': 1,
+          'question_id': 1,
           'answer_text': "['CS61A', 'CS61B']",
         },
         '2': {
           'id': 2,
-          'application': 1,
-          'question': 2,
+          'application_id': 1,
+          'question_id': 2,
           'answer_text': 'Because all the members are really smart and good looking',
         },
       },
     },
     {
       'id': 2,
-      'category': 1,
+      'category_id': 1,
       'email': 'bdeleonardis@berkeley.edu',
       'first_name': 'Brian',
       'last_name': 'DeLeonardis',
@@ -189,14 +189,14 @@ The following filters are input as URL parameters, e.g. for the filter `page=4`,
       'answers': {
         '3': {
           'id': 3,
-          'application': 2,
-          'question': 1,
+          'application_id': 2,
+          'question_id': 1,
           'answer_text': "['CS61A']",
         },
         '4': {
           'id': 4,
-          'application': 2,
-          'question': 2,
+          'application_id': 2,
+          'question_id': 2,
           'answer_text': "Because it's super cool and awesome",
         },
       },
