@@ -147,10 +147,10 @@ Gets a list of paginated application objects filtered on a given set of URL para
 The following filters are input as URL parameters, e.g. for the filter `page=4`, the filtering is done by transforming the request URL to `/applications?page=4`.
 
 * `q`: A string to search for in the applicant's name or email. (optional)
-* `category`: The ID of the category to filter for. (optional)
+* `category_id`: The ID of the category to filter for. (optional)
 * `page`: The index of the paginated results to return. If not given, assume this is page 1.
 
-### Example response (GET `/applications?category=1&page=1`):
+### Example response (GET `/applications?category_id=1&page=1`):
 
 ```javascript
 {
